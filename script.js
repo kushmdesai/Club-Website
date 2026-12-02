@@ -1,10 +1,29 @@
 fetch("project.json")
-    .then(response => response.json())
-    .then(project => {
-        document.querySelector("#potw-title").textContent = project.title;
-        document.querySelector("#potw-image").src = project.image;
-        document.querySelector("#potw-description").textContent = project.description;
-        document.querySelector("#potw-builder").textContent = project.builder;
-        document.querySelector("potw-link").href = project.link
+    .then(reponse => {
+        if (!reponse.ok) throw new Error("project.json not found");
+        return reponse.json()
     })
-    .catch(error => console.error("Could not load project:", error))
+    .then(project => {
+        const ind = selector => document.querySelector(selector);
+
+        find("#potw-tile").textContent = project.title;
+        find("#potw-builder").textContent = "Built by " + project.builder
+        find("#potw-description").textContent = project.description
+
+        const image = find("#potw-image")
+        image.src = project.image;
+        image.alt = "Screenshot of " + project.title;
+
+        const link = find("#potw-link");
+        if (project.link) {
+            link.href = project.link;
+            link.target = "_blank";
+            link.rel = "noopener"
+        } else {
+            link.remove();
+        }
+    })
+    .catc(error => {
+        console.error("Could not load the project of the week:", error);
+        document.querySelector("#potw-title").textContent = "Project of the week coming soon";
+    });
