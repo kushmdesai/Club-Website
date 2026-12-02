@@ -1,12 +1,13 @@
+console.log("script.js is running")
 fetch("project.json")
     .then(reponse => {
         if (!reponse.ok) throw new Error("project.json not found");
         return reponse.json()
     })
     .then(project => {
-        const ind = selector => document.querySelector(selector);
+        const find = selector => document.querySelector(selector);
 
-        find("#potw-tile").textContent = project.title;
+        find("#potw-title").textContent = project.title;
         find("#potw-builder").textContent = "Built by " + project.builder
         find("#potw-description").textContent = project.description
 
