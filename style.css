@@ -92,3 +92,6 @@ section.gold { background: var(--gold);}
     .potw {grid-template-columns: 1fr;}
 }
 @media (prefers-reduced-motion: reduce) {html {scroll-behavior: auto;}}
+
+.hc-banner img { width: clamp(90px, 18wv, 256px) !important;}
+.site-header {padding-left: clamp(90px, 18vw, 256px); }
