@@ -23,7 +23,7 @@ fetch("project.json")
             link.remove();
         }
     })
-    .catc(error => {
+    .catch(error => {
         console.error("Could not load the project of the week:", error);
         document.querySelector("#potw-title").textContent = "Project of the week coming soon";
     });
